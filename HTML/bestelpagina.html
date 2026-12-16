@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Yume Ramen - verse Japanse ramen en bijgerechten.">
+    <title>Afrekenen | Yume Ramen</title>
+    <link rel="stylesheet" href="../style.css">
+    <script src="../translations.js" defer></script><script src="../script.js" defer></script>
+</head>
+<body data-page="checkout">
+<header class="site-header"><div class="top-strip"><span>湯気と香り · 手作りの一杯</span><span class="top-right">YUME RAMEN · JAPANESE NOODLE HOUSE</span></div><div class="header-inner"><a href="index.html" class="brand" aria-label="Yume Ramen - Home"><img class="brand-emblem" src="../assets/yume-seal.svg" alt="Yume Ramen logo"><span class="brand-wordmark"><strong>YUME RAMEN</strong><small>夢のラーメン · NOODLE HOUSE</small></span></a><nav class="nav" aria-label="Hoofdnavigatie"><a href="index.html" data-nav="home">Home</a><a href="menupagina.html" data-nav="menu">Menukaart</a><a href="winkelmand.html" data-nav="cart">Winkelwagen <span id="cart-count" class="counter">0</span></a></nav></div></header>
+
+<main>
+    <section class="wrap standard-page">
+        <div class="eyebrow">BIJNA KLAAR</div>
+        <h1>Afrekenen</h1>
+
+        <div class="notice">15% welkomstkorting wordt automatisch gecontroleerd bij je eerste bestelling.</div>
+
+        <form id="checkout-form" class="checkout-grid">
+            <section class="form-panel">
+                <h2>01. Jouw gegevens</h2>
+                <div class="fields">
+                    <label>Voornaam<input name="first" required autocomplete="given-name" maxlength="80"></label>
+                    <label>Achternaam<input name="last" required autocomplete="family-name" maxlength="80"></label>
+                    <label class="wide">E-mailadres<input name="email" type="email" required autocomplete="email"></label>
+                    <label class="wide">Telefoonnummer<input name="phone" type="tel" required autocomplete="tel"></label>
+                </div>
+
+                <h2>02. Ontvangst</h2>
+                <div class="choice-row">
+                    <label><input type="radio" name="delivery" value="bezorgen" checked> Bezorgen</label>
+                    <label><input type="radio" name="delivery" value="afhalen"> Afhalen</label>
+                </div>
+
+                <div id="address-fields" class="fields">
+                    <label>Postcode<input name="postal" autocomplete="postal-code" placeholder="1234 AB" required></label>
+                    <label>Huisnummer<input name="house_number" inputmode="numeric" placeholder="12" required></label>
+                    <div class="wide address-lookup"><button type="button" class="btn btn-cream" id="find-address">Zoek mijn adres</button><p id="address-feedback" role="status" aria-live="polite"></p></div>
+                    <label class="wide">Straat<input name="street" autocomplete="address-line1" required></label>
+                    <label class="wide">Toevoeging (optioneel)<input name="addition" placeholder="A of bis"></label>
+                    <label>Plaats<input name="city" autocomplete="address-level2" required></label>
+                </div>
+
+                <h2>03. Betaalmethode</h2>
+                <p>Op de volgende pagina kies je hoe je wilt betalen.</p>
+                <p id="checkout-feedback" class="checkout-feedback" role="alert" aria-live="polite"></p>
+            </section>
+
+            <aside class="summary">
+                <div class="eyebrow">CONTROLEER JE ORDER</div>
+                <h2>Besteloverzicht</h2>
+                <div id="checkout-lines"></div>
+                <div class="summary-line" id="checkout-discount-row" hidden><span>Welkomstkorting (15%)</span><strong id="checkout-discount"></strong></div>
+                <div class="summary-line total"><b>Totaal</b><b id="checkout-total">€ 0,00</b></div><button class="btn btn-red full" type="submit">Verder naar betaalmethodes <span>→</span></button>
+                <p class="small-muted">Het definitieve bedrag wordt op de server berekend. Er wordt geen geld afgeschreven.</p>
+            </aside>
+        </form>
+    </section>
+</main>
+
+
+</body>
+</html>

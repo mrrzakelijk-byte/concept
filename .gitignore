@@ -1,0 +1,9 @@
+private-data/*
+!private-data/.htaccess
+!private-data/index.html
+.env
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.DS_Store
+.idea/
